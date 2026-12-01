@@ -21,6 +21,7 @@ import io
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import packbuild  # noqa: E402
+import quests  # noqa: E402
 
 # Add 1 to RELEASE for each change to the pack that players must download.
 RELEASE = 1
@@ -51,7 +52,7 @@ MODS = [
     "endrem", "mythicmetals", "bosses-of-mass-destruction", "illager-invasion",
     "simply-swords", "farmers-delight-refabricated", "spelunkery", "artifacts",
     "travelersbackpack", "waystones", "serene-seasons", "friends-and-foes",
-    "odyssey-quests",  # quests
+    "odyssey-quests",  # quests: the questline is in quests.py
     # Weapons and playstyles: Better Combat animations, a dodge roll, and
     # four classes (magic, holy, stealth and melee, archery) with gear and
     # spells. Jewelry adds rings and necklaces with stats.
@@ -208,6 +209,8 @@ def main():
     for p in (sorted(configs.rglob("*")) if configs.is_dir() else []):
         if p.is_file():
             replaced[f"overrides/config/{p.relative_to(configs).as_posix()}"] = p.read_bytes()
+    for path, data in quests.quest_files().items():
+        replaced[f"overrides/config/heracles/{path}"] = data
     # The Modrinth App and Prism Launcher use overrides/icon.png as the
     # instance icon.
     replaced["overrides/icon.png"] = (HERE / "pack-icon.png").read_bytes()
