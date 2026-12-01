@@ -207,6 +207,9 @@ def main():
     for p in (sorted(configs.rglob("*")) if configs.is_dir() else []):
         if p.is_file():
             replaced[f"overrides/config/{p.relative_to(configs).as_posix()}"] = p.read_bytes()
+    # The Modrinth App and Prism Launcher use overrides/icon.png as the
+    # instance icon.
+    replaced["overrides/icon.png"] = (HERE / "pack-icon.png").read_bytes()
     output = packbuild.DIST / f"{version}.mrpack"
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as zipped:
         zipped.writestr("modrinth.index.json", json.dumps(index, indent=2))
