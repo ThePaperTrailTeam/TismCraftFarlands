@@ -1,4 +1,4 @@
-"""Build TismCraft: Farlands, our own pack on top of Fabulously Optimized.
+"""Build TC's Farlands, our own pack on top of Fabulously Optimized.
 
 The build starts from the Fabulously Optimized .mrpack, adds the mods in
 MODS with their required libraries, the configs in config/, and TismCraft
@@ -101,7 +101,7 @@ SERVER_EXCLUDE = ["Chunky-"]
 # API on the client.
 SERVER_TOO = ["SimplyTooltips-", "structure_pool_api-"]
 
-NAME = "TismCraft: Farlands"
+NAME = "TC's Farlands"
 SUMMARY = ("Fabulously Optimized with big terrain, Distant Horizons, better "
            "structures and vanilla+ progression.")
 

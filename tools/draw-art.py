@@ -1,4 +1,4 @@
-"""Draw the TismCraft: Farlands icon and banner in a voxel style.
+"""Draw the TC's Farlands icon and banner in a voxel style.
 
 Usage: python3 tools/draw-art.py <folder>
 

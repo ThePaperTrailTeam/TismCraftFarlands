@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/brand/banner.png" alt="TismCraft: Farlands, a floating voxel island with a snowy peak, trees and a lake, in front of a sunset and far mountains" width="760">
+<img src="assets/brand/banner.png" alt="TC's Farlands, a floating voxel island with a snowy peak, trees and a lake, in front of a sunset and far mountains" width="760">
 
 ### Go past the horizon
 
@@ -44,7 +44,7 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 
 ## Overview
 
-TismCraft: Farlands has three parts:
+TC's Farlands has three parts:
 
 1. **Optimization.** Fabulously Optimized is the base: Sodium, Lithium,
    ModernFix, FerriteCore, Entity Culling, ImmediatelyFast and Iris. The
