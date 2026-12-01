@@ -1,0 +1,237 @@
+<div align="center">
+
+<img src="assets/brand/banner.png" alt="TismCraft: Farlands, a floating voxel island with a snowy peak, trees and a lake, in front of a sunset and far mountains" width="760">
+
+### Go past the horizon
+
+_A Fabric modpack for Minecraft 1.21.1, built on Fabulously Optimized_
+
+**Big terrain you can see to the horizon, with a reason to go there.**
+Tectonic and Terralith shape the world, Distant Horizons shows it to the
+edge of the sky, and better structures, new dimensions, bosses and four
+classes give each trip a goal. Fabulously Optimized keeps it fast.
+
+| 144 | 4 | 4 | 7 | 4 | 3 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| mods | new dimensions | classes | structure mods | bosses | shaders |
+
+![Minecraft](https://img.shields.io/badge/minecraft-1.21.1-5b8c32?style=for-the-badge)
+![Fabric](https://img.shields.io/badge/fabric-0.20.1-dbd0b4?style=for-the-badge)
+![Java](https://img.shields.io/badge/java-21-e76f00?style=for-the-badge&logo=openjdk&logoColor=ffffff)
+![Fabulously Optimized](https://img.shields.io/badge/base-fabulously_optimized_6.5.0-3c8de6?style=for-the-badge)
+[![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/TismCraftFarlands?style=for-the-badge&label=release&color=16181c)](https://github.com/Stiven-Gjekaj/TismCraftFarlands/releases/latest)
+[![All rights reserved](https://img.shields.io/badge/all_rights_reserved-3a3f47?style=for-the-badge)](LICENSE)
+
+<p align="center">
+  <a href="#overview"><b>Overview</b></a> |
+  <a href="#install"><b>Install</b></a> |
+  <a href="#mods"><b>Mods</b></a> |
+  <a href="#keys"><b>Keys</b></a> |
+  <a href="#server"><b>Server</b></a> |
+  <a href="#build"><b>Build</b></a>
+</p>
+
+</div>
+
+---
+
+> [!NOTE]
+> **Release 1 is out.** It is the pack of the TismCraft server. The server
+> world has terrain ready to 3,000 blocks around spawn in the Overworld and
+> 1,500 blocks in the Nether.
+
+---
+
+## Overview
+
+TismCraft: Farlands has three parts:
+
+1. **Optimization.** Fabulously Optimized is the base: Sodium, Lithium,
+   ModernFix, FerriteCore, Entity Culling, ImmediatelyFast and Iris. The
+   server adds ServerCore, Noisium, VMP and ScalableLux.
+2. **World generation and structures.** Huge mountains and valleys, about
+   95 new biomes, a new Nether and End, better versions of the vanilla
+   structures, and new towns, dungeons and ruins. Distant Horizons draws
+   the far terrain.
+3. **Progression.** End Remastered makes the End a goal: find 16 special
+   eyes in dungeons and bosses. Mythic Metals adds ore and gear tiers.
+   Four classes, bosses, raids and new dimensions give you more to earn.
+
+Choose your playstyle: wizard, paladin, priest, rogue, warrior or archer,
+or none, with about 100 Simply Swords weapons and Better Combat.
+
+## Install
+
+1. Download `farlands.tismcraft.<release>.mrpack` from the
+   [latest release](https://github.com/Stiven-Gjekaj/TismCraftFarlands/releases/latest).
+2. Open it in the [Modrinth App](https://modrinth.com/app) (+, Open file)
+   or in [Prism Launcher](https://prismlauncher.org) (Add Instance, Import).
+3. Give the instance 6 to 8 GB of memory.
+4. Start the game.
+
+The shaders are in the pack but off. Turn one on in Options, Video
+Settings, Shader Packs. All three work with Distant Horizons.
+
+## Mods
+
+### Optimization
+
+| Mod | What it does |
+|---|---|
+| Fabulously Optimized 6.5.0 | The base pack: Sodium, Lithium, ModernFix, FerriteCore, Entity Culling, More Culling, ImmediatelyFast, Iris, Dynamic FPS |
+| ServerCore | Lowers the view distance and mob caps when the server is under load |
+| Noisium | Faster terrain generation |
+| VMP | Better performance with many players |
+| ScalableLux | Faster lighting |
+| Alternate Current | Faster redstone |
+
+### World generation and structures
+
+| Mod | What it does |
+|---|---|
+| Tectonic | Huge mountains, deep valleys and big terrain shapes |
+| Terralith | About 95 new biomes, made from vanilla blocks |
+| Incendium | New Nether biomes, castles and bosses |
+| Amplified Nether | A taller Nether |
+| Nether Depths Upgrade | Fishing in lava, with new fish |
+| Nullscape | New End islands and terrain |
+| Distant Horizons | Draws the far terrain at a lower detail (LODs) |
+| YUNG's Better Dungeons, Mineshafts, Strongholds, Desert Temples, Ocean Monuments, Nether Fortresses, Witch Huts, Bridges, Extras | Better versions of the vanilla structures |
+| Towns and Towers | New villages and pillager towers |
+| Dungeons and Taverns | Taverns, ruins and dungeons |
+| Structory, Explorify, Moog's Voyager Structures | Small structures in all biomes |
+
+### New dimensions
+
+| Mod | What it does |
+|---|---|
+| Deeper and Darker | The Otherside, through a portal in the Ancient City |
+| The Bumblezone | A dimension of bees and honey |
+| Paradise Lost | The Aether: islands in the sky |
+| Ad Astra | Rockets, the Moon and the planets |
+
+### Progression
+
+| Mod | What it does |
+|---|---|
+| End Remastered | 16 special eyes, found in dungeons and bosses, open the End |
+| Mythic Metals | New ores, and tool and armor tiers |
+| Bosses of Mass Destruction | 4 bosses with their own loot |
+| Illager Invasion | New illagers and a raid boss |
+| Artifacts | Rare items with effects, found in chests and mimics |
+| Spelunkery | Mining tools and better caves |
+| Farmer's Delight | Cooking and crops |
+| Serene Seasons | Seasons that change the crops |
+| Friends and Foes | Mobs from the mob votes |
+
+### Weapons and playstyles
+
+| Mod | What it does |
+|---|---|
+| Better Combat | Weapon swing animations and combos |
+| Combat Roll | A dodge roll |
+| Simply Swords | About 100 weapons |
+| Wizards | Fire, frost and arcane magic |
+| Paladins and Priests | A holy tank and a healer |
+| Rogues and Warriors | Stealth, daggers, double axes |
+| Archers | Bows and crossbows with skills |
+| Jewelry | Rings and necklaces with stats |
+
+### Vanilla+ and multiplayer
+
+| Mod | What it does |
+|---|---|
+| Waystones | Fast travel between stones |
+| Travelers Backpack | A backpack with tanks and tools |
+| Tom's Simple Storage | A storage network in vanilla style |
+| Lootr | Each player gets their own loot from each chest |
+| Just Player Heads | Players drop their head |
+| VeinMiner | Mine a whole ore vein at once |
+| Tree Harvester | Cut a whole tree at once |
+| Xaero's Minimap and World Map | Maps and waypoints |
+| Jade, EMI, AppleSkin | What you look at, recipes, food values |
+| Universal Graves | Your items stay in a grave when you die |
+| Explorer's Compass | Find a structure |
+| Mouse Tweaks | Faster inventory work |
+| Simple Voice Chat | Talk to players near you |
+
+### Shaders and resource packs
+
+| Pack | Notes |
+|---|---|
+| Complementary Reimagined | Shader, works with Distant Horizons |
+| Complementary Unbound | Shader, works with Distant Horizons |
+| BSL | Shader, works with Distant Horizons |
+| Fresh Animations and its extensions | On by default. Mobs move with more life |
+| Better Leaves | On by default. Bushy leaves |
+
+### Not in the pack
+
+| Mod | Why |
+|---|---|
+| C2ME | It froze the 2-core server three times |
+| Krypton | Its login mixin fails with another mod |
+| Supplementaries | All its 1.21.1 versions break Sodium 0.6 |
+| Create | It has no Fabric version for 1.21.1 |
+
+## Keys
+
+The pack moves the keys that two mods share. These are the defaults on
+the first start. Change them in Options, Controls.
+
+| Key | Action |
+|---|---|
+| B | Travelers Backpack |
+| K | Tom's Storage terminal |
+| J | New Xaero waypoint |
+| O | Deeper and Darker elytra boost |
+| M | Xaero world map |
+| I | Mute voice chat |
+| V | Push to talk |
+| R | Combat roll |
+| 0 | Ad Astra radio |
+| , | Deeper and Darker transmit |
+| . | Ad Astra suit flight |
+| \ | Enlarge the minimap |
+
+Space also lifts the Beehemoth, but only when you ride one. G and H also
+work in Simply Swords tooltips, but only when a tooltip is open.
+
+## Server
+
+- Voice chat uses UDP port 24454.
+- `pack/server-icon.png` is the server icon. Copy it into the server folder.
+- The server has no Chunky. Distant Horizons 3.3.3 calls Chunky before
+  Chunky has loaded, and the server stops. Pregenerate in a copy of the
+  server without Distant Horizons, then copy the world.
+- The pack keeps Moonlight at 1.21.1-3.8.5. Version 3.9.0 stops a
+  dedicated server.
+
+## Build
+
+The pack is a script, not a list of files. It starts from Fabulously
+Optimized, adds the mods in `MODS` with their libraries from Modrinth, and
+writes the pack:
+
+```bash
+python3 pack/build-pack.py mrpack
+```
+
+The server file list, and the install of it in a server folder:
+
+```bash
+python3 pack/build-pack.py server
+```
+
+```bash
+python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.tismcraft.1.mrpack <server folder>
+```
+
+`tools/draw-art.py` draws the icon and the banner. It uses only the Python
+standard library.
+
+## Credits
+
+Each mod belongs to its author. The pack downloads each mod from Modrinth
+and holds no mod files. The art, the scripts and the configs in this
+repository are by Stiven Gjekaj.
