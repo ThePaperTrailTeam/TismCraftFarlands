@@ -23,8 +23,9 @@ sys.path.insert(0, str(HERE))
 import packbuild  # noqa: E402
 import quests  # noqa: E402
 
-# Add 1 to RELEASE for each change to the pack that players must download.
-RELEASE = 1
+# Change RELEASE for each change to the pack that players must download.
+# Add 0.1 for new content, and 1 for a new world or a large change.
+RELEASE = "1.1"
 
 GAME_VERSION = "1.21.1"
 # Moonlight, The Bumblezone and Puzzles Lib need Fabric Loader 0.20.1 or
