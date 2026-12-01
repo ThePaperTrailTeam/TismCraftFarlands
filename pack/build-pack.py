@@ -1,8 +1,7 @@
 """Build TC's Farlands, our own pack on top of Fabulously Optimized.
 
 The build starts from the Fabulously Optimized .mrpack, adds the mods in
-MODS with their required libraries, the configs in config/, and TismCraft
-in the server list.
+MODS with their required libraries and the configs in config/.
 
 Usage:
   python3 build-pack.py mrpack   writes dist/farlands.tismcraft.<release>.mrpack
