@@ -11,9 +11,9 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 144 | 4 | 4 | 7 | 4 | 3 |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| mods | new dimensions | classes | structure mods | bosses | shaders |
+| 145 | 73 | 4 | 4 | 7 | 4 | 3 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
 ![Minecraft](https://img.shields.io/badge/minecraft-1.21.1-5b8c32?style=for-the-badge)
 ![Fabric](https://img.shields.io/badge/fabric-0.20.1-dbd0b4?style=for-the-badge)
@@ -25,6 +25,7 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 <p align="center">
   <a href="#overview"><b>Overview</b></a> |
   <a href="#install"><b>Install</b></a> |
+  <a href="#quests"><b>Quests</b></a> |
   <a href="#mods"><b>Mods</b></a> |
   <a href="#keys"><b>Keys</b></a> |
   <a href="#server"><b>Server</b></a> |
@@ -36,7 +37,7 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1 is out.** It is the pack of the TismCraft server. The server
+> **Release 1.1 is out.** It adds a questline of 73 quests. It is the pack of the TismCraft server. The server
 > world has terrain ready to 3,000 blocks around spawn in the Overworld and
 > 1,500 blocks in the Nether.
 
@@ -71,6 +72,25 @@ or none, with about 100 Simply Swords weapons and Better Combat.
 
 The shaders are in the pack but off. Turn one on in Options, Video
 Settings, Shader Packs. All three work with Distant Horizons.
+
+## Quests
+
+Open the quest book from the inventory (the Odyssey Quests button). The
+questline has 73 quests in 6 chapters. It guides you through the pack, and
+gives XP and items as rewards.
+
+| Chapter | What you do |
+|---|---|
+| Getting Started | Wood, iron, a backpack, a kitchen, storage, a waystone and diamonds |
+| Explore | Mountains, villages, YUNG's dungeons and mineshafts, temples, artifacts, trial chambers, an ancient city |
+| Arms and Classes | Choose a class, get a Simply Swords weapon and a ring, and climb the Mythic Metals tiers |
+| The Nether | Fortresses, lava fishing, Incendium castles, bastions, netherite and the Wither |
+| Other Worlds | The Otherside, the Bumblezone, the Aether, and the Moon, Mars and Venus |
+| Bosses and the End | The four bosses, the Invoker, the 16 eyes, the stronghold, the dragon and an elytra |
+
+`pack/quests.py` holds the questline. The build writes it to
+`config/heracles` in the pack. The server reads the quests from its own
+`config/heracles` folder, so install the same release on the server.
 
 ## Mods
 
@@ -114,6 +134,7 @@ Settings, Shader Packs. All three work with Distant Horizons.
 
 | Mod | What it does |
 |---|---|
+| Odyssey Quests | The quest book with the questline |
 | End Remastered | 16 special eyes, found in dungeons and bosses, open the End |
 | Mythic Metals | New ores, and tool and armor tiers |
 | Bosses of Mass Destruction | 4 bosses with their own loot |
@@ -224,7 +245,7 @@ python3 pack/build-pack.py server
 ```
 
 ```bash
-python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.tismcraft.1.mrpack <server folder>
+python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.tismcraft.<release>.mrpack <server folder>
 ```
 
 `tools/draw-art.py` draws the icon and the banner. It uses only the Python
