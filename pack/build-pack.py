@@ -51,6 +51,7 @@ MODS = [
     "endrem", "mythicmetals", "bosses-of-mass-destruction", "illager-invasion",
     "simply-swords", "farmers-delight-refabricated", "spelunkery", "artifacts",
     "travelersbackpack", "waystones", "serene-seasons", "friends-and-foes",
+    "odyssey-quests",  # quests
     # Weapons and playstyles: Better Combat animations, a dodge roll, and
     # four classes (magic, holy, stealth and melee, archery) with gear and
     # spells. Jewelry adds rings and necklaces with stats.
