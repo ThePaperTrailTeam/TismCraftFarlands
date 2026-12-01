@@ -19,7 +19,7 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ![Fabric](https://img.shields.io/badge/fabric-0.20.1-dbd0b4?style=for-the-badge)
 ![Java](https://img.shields.io/badge/java-21-e76f00?style=for-the-badge&logo=openjdk&logoColor=ffffff)
 ![Fabulously Optimized](https://img.shields.io/badge/base-fabulously_optimized_6.5.0-3c8de6?style=for-the-badge)
-[![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/TismCraftFarlands?style=for-the-badge&label=release&color=16181c)](https://github.com/Stiven-Gjekaj/TismCraftFarlands/releases/latest)
+[![Release](https://img.shields.io/github/v/release/ThePaperTrailTeam/TismCraftFarlands?style=for-the-badge&label=release&color=16181c)](https://github.com/ThePaperTrailTeam/TismCraftFarlands/releases/latest)
 [![All rights reserved](https://img.shields.io/badge/all_rights_reserved-3a3f47?style=for-the-badge)](LICENSE)
 
 <p align="center">
@@ -63,7 +63,7 @@ or none, with about 100 Simply Swords weapons and Better Combat.
 ## Install
 
 1. Download `farlands.tismcraft.<release>.mrpack` from the
-   [latest release](https://github.com/Stiven-Gjekaj/TismCraftFarlands/releases/latest).
+   [latest release](https://github.com/ThePaperTrailTeam/TismCraftFarlands/releases/latest).
 2. Open it in the [Modrinth App](https://modrinth.com/app) (+, Open file)
    or in [Prism Launcher](https://prismlauncher.org) (Add Instance, Import).
 3. Give the instance 6 to 8 GB of memory.
