@@ -97,11 +97,6 @@ FO_SERVER = ["fabric-api-", "fabric-language-kotlin-", "lithium-fabric-",
 # works.
 FO_REMOVE = ["zoomify-"]
 
-# Lines in the options.txt of Fabulously Optimized to replace. The game
-# reads this file only on the first start. Just Zoom uses Z by default.
-# C keeps the zoom key of Fabulously Optimized.
-OPTIONS = {"key_zoomify.key.zoom:": "key_justzoom.keybinds.keybind.zoom:key.keyboard.c"}
-
 # Exact versions for some projects (slug: version number), instead of the
 # newest one. Moonlight 1.21.1-3.9.0 (2026-11-30) has a mixin into a client
 # screen, and the dedicated server does not start with it.
@@ -232,14 +227,6 @@ def main():
     for p in (sorted(configs.rglob("*")) if configs.is_dir() else []):
         if p.is_file():
             replaced[f"overrides/config/{p.relative_to(configs).as_posix()}"] = p.read_bytes()
-    options = "overrides/config/yosbr/options.txt"
-    lines = original.read(options).decode().splitlines()
-    for prefix, line in OPTIONS.items():
-        found = [i for i, x in enumerate(lines) if x.startswith(prefix)]
-        if len(found) != 1:
-            sys.exit(f"{options} has {len(found)} lines that start with {prefix}")
-        lines[found[0]] = line
-    replaced[options] = ("\n".join(lines) + "\n").encode()
     for path, data in quests.quest_files().items():
         replaced[f"overrides/config/heracles/{path}"] = data
     # The Modrinth App and Prism Launcher use overrides/icon.png as the
