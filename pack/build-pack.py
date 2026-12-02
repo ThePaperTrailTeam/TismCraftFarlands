@@ -73,6 +73,7 @@ MODS = [
     # The game turns off chat for some accounts, for example accounts in the
     # UK without age verification. This client mod turns chat on again.
     "no-chat-restrictions",
+    "smuc",  # update checker: see VERSION_URL
     # 3. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
@@ -117,6 +118,13 @@ SERVER_EXCLUDE = ["Chunky-", "konkrete_"]
 # needs Simply Tooltips on the server. The RPG series needs Structure Pool
 # API on the client.
 SERVER_TOO = ["SimplyTooltips-", "structure_pool_api-"]
+
+# Simple Modpack Update Checker reads `version = "..."` from this file. If
+# it is not the RELEASE of the pack, the title screen tells the player to
+# update. Change version.toml in the same commit as RELEASE.
+VERSION_FILE = HERE.parent / "version.toml"
+VERSION_URL = ("https://raw.githubusercontent.com/ThePaperTrailTeam/"
+               "TismCraftFarlands/main/version.toml")
 
 NAME = "TC's Farlands"
 SUMMARY = ("Fabulously Optimized with big terrain, Distant Horizons, better "
@@ -229,6 +237,12 @@ def main():
             replaced[f"overrides/config/{p.relative_to(configs).as_posix()}"] = p.read_bytes()
     for path, data in quests.quest_files().items():
         replaced[f"overrides/config/heracles/{path}"] = data
+    latest = VERSION_FILE.read_text().strip()
+    if latest != f'version = "{RELEASE}"':
+        sys.exit(f"{VERSION_FILE.name} says {latest!r}, but RELEASE is {RELEASE}")
+    replaced["overrides/config/simple-modpack-update-checker.json"] = json.dumps(
+        {"configVersion": 2, "localVersion": RELEASE, "identifier": VERSION_URL},
+        indent=2).encode()
     # The Modrinth App and Prism Launcher use overrides/icon.png as the
     # instance icon.
     replaced["overrides/icon.png"] = (HERE / "pack-icon.png").read_bytes()
