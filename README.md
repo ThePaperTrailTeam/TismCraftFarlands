@@ -11,7 +11,7 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 145 | 73 | 4 | 4 | 7 | 4 | 3 |
+| 146 | 73 | 4 | 4 | 7 | 4 | 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
@@ -37,7 +37,8 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.1 is out.** It adds a questline of 73 quests. It is the pack of the TismCraft server. The server
+> **Release 1.2 is out.** All players now share the loot in each chest, and
+> each quest chapter opens in the center of the screen. It is the pack of the TismCraft server. The server
 > world has terrain ready to 3,000 blocks around spawn in the Overworld and
 > 1,500 blocks in the Nether.
 
@@ -165,7 +166,8 @@ gives XP and items as rewards.
 | Waystones | Fast travel between stones |
 | Travelers Backpack | A backpack with tanks and tools |
 | Tom's Simple Storage | A storage network in vanilla style |
-| Lootr | Each player gets their own loot from each chest |
+| Lootr | Protects loot chests and shows which chests are opened |
+| Shared Lootr | All players share one inventory in each loot chest |
 | Just Player Heads | Players drop their head |
 | VeinMiner | Mine a whole ore vein at once |
 | Tree Harvester | Cut a whole tree at once |
