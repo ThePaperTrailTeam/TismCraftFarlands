@@ -64,7 +64,10 @@ MODS = [
     "just-player-heads", "veinminer", "tree-harvester",
     "xaeros-minimap", "xaeros-world-map", "jade", "emi", "appleskin",
     "mouse-tweaks", "universal-graves", "explorers-compass", "simple-voice-chat",
-    "lootr",  # each player gets their own loot from each chest
+    # Lootr protects loot chests. Shared Lootr gives all players one
+    # inventory in each chest (GLOBAL is its default), so a chest does not
+    # give its loot again to each player.
+    "lootr", "shared-lootr",
     "toms-storage",
     # 3. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
