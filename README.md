@@ -11,7 +11,7 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 150 | 154 | 4 | 4 | 7 | 4 | 3 |
+| 152 | 154 | 4 | 4 | 7 | 4 | 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
@@ -275,6 +275,13 @@ player to update when `version.toml` in this repository is not the
 release of the installed pack. Change `RELEASE` in `pack/build-pack.py`
 and `version.toml` in the same commit. The build stops if they differ.
 
+The title screen has the pack logo from `assets/menu/`
+(`tools/draw-logo.py` draws it with Pillow through uvx).
+`tools/draw-menu.py` puts it in a resource pack that is on by default.
+Immersive Panoramas shows each player the view where they last left the
+server. Press F4 (Panorama Screenshot) to capture a panorama. Six faces in
+`pack/panorama/` become the default panorama of the menu pack.
+
 The pack also has HailWall, on the server and on each client. The build
 adds an empty marker mod, `tcfarlands_<release>`, to the client pack, and
 the server config requires it. A player with another release, or with no
@@ -285,4 +292,5 @@ and the download page.
 
 Each mod belongs to its author. The pack downloads each mod from Modrinth
 and holds no mod files. The art, the scripts and the configs in this
-repository are by Stiven Gjekaj.
+repository are by Stiven Gjekaj. The title screen logo uses the Cinzel
+font (SIL Open Font License 1.1, The Cinzel Project Authors).
