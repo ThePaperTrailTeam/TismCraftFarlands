@@ -70,6 +70,9 @@ MODS = [
     "lootr", "shared-lootr",
     "toms-storage",
     "just-zoom",  # replaces Zoomify, see FO_REMOVE
+    # The game turns off chat for some accounts, for example accounts in the
+    # UK without age verification. This client mod turns chat on again.
+    "no-chat-restrictions",
     # 3. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
