@@ -11,7 +11,7 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 146 | 73 | 4 | 4 | 7 | 4 | 3 |
+| 147 | 73 | 4 | 4 | 7 | 4 | 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
@@ -37,8 +37,9 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.2 is out.** All players now share the loot in each chest, and
-> each quest chapter opens in the center of the screen. It is the pack of the TismCraft server. The server
+> **Release 1.2.1 is out.** Zoom works again: Just Zoom replaces Zoomify,
+> on the same key (C). Release 1.2 gave all players one inventory in each
+> loot chest. It is the pack of the TismCraft server. The server
 > world has terrain ready to 3,000 blocks around spawn in the Overworld and
 > 1,500 blocks in the Nether.
 
@@ -173,6 +174,7 @@ gives XP and items as rewards.
 | Tree Harvester | Cut a whole tree at once |
 | Xaero's Minimap and World Map | Maps and waypoints |
 | Jade, EMI, AppleSkin | What you look at, recipes, food values |
+| Just Zoom | Zoom with C |
 | Universal Graves | Your items stay in a grave when you die |
 | Explorer's Compass | Find a structure |
 | Mouse Tweaks | Faster inventory work |
@@ -229,6 +231,10 @@ work in Simply Swords tooltips, but only when a tooltip is open.
   server without Distant Horizons, then copy the world.
 - The pack keeps Moonlight at 1.21.1-3.8.5. Version 3.9.0 stops a
   dedicated server.
+- The pack has Just Zoom, not the Zoomify of Fabulously Optimized.
+  Simply Swords 1.70 cancels the FOV method of the game on each frame
+  (Sweenus/SimplySwords#324). Zoomify then slows the mouse, but the view
+  does not zoom. Just Zoom wraps the full method, so its zoom works.
 
 ## Build
 
