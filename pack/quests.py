@@ -475,6 +475,16 @@ def quest_files():
             ids.add(quest[0])
             files[f"quests/{folder}/{quest[0]}.json"] = (
                 json.dumps(quest_json(chapter, quest), indent=2) + "\n").encode()
+    for chapter, quests in CHAPTERS.items():
+        cells = [(q[3], q[4]) for q in quests]
+        if len(cells) != len(set(cells)):
+            raise SystemExit(f"Two quests in {chapter} have the same position")
+        for quest in quests:
+            for line in quest[8]:
+                # Heracles reads "--" as italic and "__" as underline. A line
+                # of "---" alone is a rule.
+                if line.strip() != "---" and ("--" in line or "__" in line):
+                    raise SystemExit(f"{quest[0]}: '--' or '__' in {line!r}")
     for quests in CHAPTERS.values():
         for quest in quests:
             for dep in quest[5]:
