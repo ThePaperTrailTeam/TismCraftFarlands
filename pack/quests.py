@@ -11,6 +11,15 @@ import json
 
 STEP = 36
 
+# Heracles 2.0.3 does not center a chapter when it opens. It sets the view
+# offset to half the width of the chapter plus a margin of 100, so the view
+# centers on the point (-100, -100) to the left of and above the right and
+# bottom edges. quest_json() moves each chapter so that its last column and
+# its last row are at -100 - HALF, which puts the center of the chapter in
+# the center of the screen. HALF is half the width of a quest icon (24).
+MARGIN = 100
+HALF = 12
+
 
 # Tasks -------------------------------------------------------------------
 
@@ -277,12 +286,16 @@ CHAPTERS = {
 
 def quest_json(chapter, quest):
     (_, title, icon, x, y, deps, tasks, rewards, text) = quest
+    right = max(q[3] for q in CHAPTERS[chapter])
+    bottom = max(q[4] for q in CHAPTERS[chapter])
+    shift = -MARGIN - HALF
+    position = [(x - right) * STEP + shift, (y - bottom) * STEP + shift]
     return {
         "display": {
             "icon": {"type": "heracles:item", "item": {"id": icon}},
             "title": json.dumps(title),
             "description": text,
-            "groups": {chapter: {"position": [x * STEP, y * STEP]}},
+            "groups": {chapter: {"position": position}},
         },
         "settings": {"unlockNotification": True},
         "dependencies": deps,
