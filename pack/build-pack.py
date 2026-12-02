@@ -69,6 +69,7 @@ MODS = [
     # give its loot again to each player.
     "lootr", "shared-lootr",
     "toms-storage",
+    "just-zoom",  # replaces Zoomify, see FO_REMOVE
     # 3. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
@@ -86,6 +87,18 @@ FO_SERVER = ["fabric-api-", "fabric-language-kotlin-", "lithium-fabric-",
              "modernfix-fabric-", "ferritecore-", "cloth-config-",
              "yet_another_config_lib_v3-", "NoChatReports-"]
 
+# Fabulously Optimized files that are not in the pack (file name prefixes).
+# Simply Swords 1.70 cancels GameRenderer#getFov on each frame
+# (Sweenus/SimplySwords#324). The Zoomify zoom then slows the mouse, but
+# the FOV does not change. Just Zoom wraps the full method, so its zoom
+# works.
+FO_REMOVE = ["zoomify-"]
+
+# Lines in the options.txt of Fabulously Optimized to replace. The game
+# reads this file only on the first start. Just Zoom uses Z by default.
+# C keeps the zoom key of Fabulously Optimized.
+OPTIONS = {"key_zoomify.key.zoom:": "key_justzoom.keybinds.keybind.zoom:key.keyboard.c"}
+
 # Exact versions for some projects (slug: version number), instead of the
 # newest one. Moonlight 1.21.1-3.9.0 (2026-11-30) has a mixin into a client
 # screen, and the dedicated server does not start with it.
@@ -99,7 +112,8 @@ PINNED = {"moonlight": "1.21.1-3.8.5"}
 # Mods that do not go on the server. Distant Horizons 3.3.3 calls Chunky
 # before Chunky has loaded, and the server stops while it makes the spawn.
 # Pregenerate in a copy of the server without Distant Horizons.
-SERVER_EXCLUDE = ["Chunky-"]
+# Konkrete is a library for Just Zoom, which is a client mod.
+SERVER_EXCLUDE = ["Chunky-", "konkrete_"]
 
 # Mods that must be on both sides, whatever Modrinth says. Simply Swords
 # needs Simply Tooltips on the server. The RPG series needs Structure Pool
@@ -183,6 +197,8 @@ def main():
         sys.exit("Usage: python3 build-pack.py <mrpack | server>")
     original = zipfile.ZipFile(io.BytesIO(packbuild.get(SOURCE)))
     index = json.loads(original.read("modrinth.index.json"))
+    index["files"] = [f for f in index["files"]
+                      if not any(f["path"].startswith("mods/" + p) for p in FO_REMOVE)]
     fo_files = {f["path"] for f in index["files"]}
     added = add_mods(index)
     index["dependencies"]["fabric-loader"] = FABRIC_LOADER
@@ -213,6 +229,14 @@ def main():
     for p in (sorted(configs.rglob("*")) if configs.is_dir() else []):
         if p.is_file():
             replaced[f"overrides/config/{p.relative_to(configs).as_posix()}"] = p.read_bytes()
+    options = "overrides/config/yosbr/options.txt"
+    lines = original.read(options).decode().splitlines()
+    for prefix, line in OPTIONS.items():
+        found = [i for i, x in enumerate(lines) if x.startswith(prefix)]
+        if len(found) != 1:
+            sys.exit(f"{options} has {len(found)} lines that start with {prefix}")
+        lines[found[0]] = line
+    replaced[options] = ("\n".join(lines) + "\n").encode()
     for path, data in quests.quest_files().items():
         replaced[f"overrides/config/heracles/{path}"] = data
     # The Modrinth App and Prism Launcher use overrides/icon.png as the
