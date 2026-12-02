@@ -164,7 +164,7 @@ CHAPTERS = {
          ["Cut a tree. Tree Harvester cuts the full tree at once."]),
         ("iron", "Iron Age", "minecraft:iron_ingot", 2, 0, ["logs"],
          [item("minecraft:iron_ingot", 16)], [levels(3)],
-         ["Hold the VeinMiner key (grave accent by default) to mine a full ore vein."]),
+         ["Break one ore block with a pickaxe. VeinMiner breaks the full vein."]),
         ("backpack", "Pack Your Bags", "travelersbackpack:standard", 2, -1, ["iron"],
          [item("travelersbackpack:standard")], [levels(3)],
          ["A Travelers Backpack holds items, two fluid tanks and tools. Open it with B."]),
