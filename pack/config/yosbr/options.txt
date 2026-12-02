@@ -28,3 +28,5 @@ key_key.ad_astra.open_radio:key.keyboard.0
 key_key.deeperdarker.transmit:key.keyboard.comma
 key_key.ad_astra.toggle_suit_flight:key.keyboard.period
 key_gui.xaero_enlarge_map:key.keyboard.backslash
+key_gui.xaero_waypoints_key:key.keyboard.semicolon
+key_key.simplytooltips.capture_gif:key.keyboard.unknown
