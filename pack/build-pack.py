@@ -21,11 +21,6 @@ import io
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import packbuild  # noqa: E402
-import importlib.util  # noqa: E402
-
-_spec = importlib.util.spec_from_file_location("menu", HERE.parent / "tools" / "draw-menu.py")
-menu = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(menu)
 import quests  # noqa: E402
 
 # Change RELEASE for each change to the pack that players must download.
@@ -80,10 +75,6 @@ MODS = [
     "no-chat-restrictions",
     "smuc",  # update checker: see VERSION_URL
     "hailwall",  # kicks a client with another release: see release_marker()
-    # Title screen: Immersive Panoramas shows the view where a player last
-    # left the server. Panorama Screenshot (F4) captures a default view for
-    # pack/panorama/. tools/draw-menu.py makes the menu resource pack.
-    "immersive-panoramas", "panorama-screenshot",
     # 3. Optimization (Fabulously Optimized has the client side)
     "servercore", "chunky", "noisium", "vmp-fabric", "scalablelux",
     "alternate-current",
@@ -139,8 +130,6 @@ VERSION_URL = ("https://raw.githubusercontent.com/ThePaperTrailTeam/"
 RELEASES_URL = "https://github.com/ThePaperTrailTeam/TismCraftFarlands/releases"
 UPDATE_MESSAGE = (f"Your TC's Farlands pack does not match the server. The server runs "
                   f"release {RELEASE}. Download it from {RELEASES_URL}")
-
-MENU_PACK = "farlands-menu.zip"
 
 NAME = "TC's Farlands"
 SUMMARY = ("Fabulously Optimized with big terrain, Distant Horizons, better "
@@ -288,8 +277,6 @@ def main():
     replaced["overrides/config/simple-modpack-update-checker.json"] = json.dumps(
         {"configVersion": 2, "localVersion": RELEASE, "identifier": VERSION_URL},
         indent=2).encode()
-    # The menu pack is first in resourcePacks of pack/config/yosbr/options.txt.
-    replaced[f"overrides/resourcepacks/{MENU_PACK}"] = menu.menu_pack()
     mod_id, marker = release_marker()
     replaced[f"overrides/mods/{mod_id}.jar"] = marker
     replaced["overrides/config/hailwall.json"] = hailwall_config(mod_id)

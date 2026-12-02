@@ -7,7 +7,7 @@ joinedFirstServer:true
 maxFps:260
 onboardAccessibility:false
 operatorItemsTab:true
-resourcePacks:["vanilla","fabric","continuity:glass_pane_culling_fix","continuity:default","file/SodiumTranslations.zip","file/Mod Menu Helper.zip","file/Chat Reporting Helper.zip","file/Better-Leaves-9.6.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/FA+All_Extensions-v1.10.1.zip","file/farlands-menu.zip"]
+resourcePacks:["vanilla","fabric","continuity:glass_pane_culling_fix","continuity:default","file/SodiumTranslations.zip","file/Mod Menu Helper.zip","file/Chat Reporting Helper.zip","file/Better-Leaves-9.6.zip","file/FreshAnimations_v1.11.2_1.20+.zip","file/FA+All_Extensions-v1.10.1.zip"]
 incompatibleResourcePacks:["modernfix","yet_another_config_lib_v3"]
 simulationDistance:6
 skipMultiplayerWarning:true
