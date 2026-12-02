@@ -11,7 +11,7 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 149 | 154 | 4 | 4 | 7 | 4 | 3 |
+| 150 | 154 | 4 | 4 | 7 | 4 | 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
@@ -39,7 +39,8 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 > [!NOTE]
 > **Release 1.3 is out.** The quest book has a Guide chapter, a quest line
 > for each class, and 154 quests in all. The title screen now tells you
-> when a new release is out. It is the pack of the TismCraft server. The server
+> when a new release is out, and the server tells a player with an old pack
+> to update. It is the pack of the TismCraft server. The server
 > world has terrain ready to 3,000 blocks around spawn in the Overworld and
 > 1,500 blocks in the Nether.
 
@@ -273,6 +274,12 @@ The pack has Simple Modpack Update Checker. The title screen tells a
 player to update when `version.toml` in this repository is not the
 release of the installed pack. Change `RELEASE` in `pack/build-pack.py`
 and `version.toml` in the same commit. The build stops if they differ.
+
+The pack also has HailWall, on the server and on each client. The build
+adds an empty marker mod, `tcfarlands_<release>`, to the client pack, and
+the server config requires it. A player with another release, or with no
+HailWall, cannot join. The kick message names the release of the server
+and the download page.
 
 ## Credits
 
