@@ -11,7 +11,7 @@ Tectonic and Terralith shape the world, Distant Horizons shows it to the
 edge of the sky, and better structures, new dimensions, bosses and four
 classes give each trip a goal. Fabulously Optimized keeps it fast.
 
-| 148 | 73 | 4 | 4 | 7 | 4 | 3 |
+| 149 | 154 | 4 | 4 | 7 | 4 | 3 |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
@@ -77,22 +77,27 @@ Settings, Shader Packs. All three work with Distant Horizons.
 
 ## Quests
 
-Open the quest book from the inventory (the Odyssey Quests button). The
-questline has 73 quests in 6 chapters. It guides you through the pack, and
-gives XP and items as rewards.
+Press U, or use the Odyssey Quests button in the inventory, to open the
+quest book. The questline has 154 quests in 7 chapters. It guides you
+through the pack, and gives XP and items as rewards. The Guide chapter is
+an in-game wiki: it explains the keys, graves, loot chests, seasons, voice
+chat and the other systems of the pack.
 
 | Chapter | What you do |
 |---|---|
-| Getting Started | Wood, iron, a backpack, a kitchen, storage, a waystone and diamonds |
-| Explore | Mountains, villages, YUNG's dungeons and mineshafts, temples, artifacts, trial chambers, an ancient city |
-| Arms and Classes | Choose a class, get a Simply Swords weapon and a ring, and climb the Mythic Metals tiers |
-| The Nether | Fortresses, lava fishing, Incendium castles, bastions, netherite and the Wither |
-| Other Worlds | The Otherside, the Bumblezone, the Aether, and the Moon, Mars and Venus |
-| Bosses and the End | The four bosses, the Invoker, the 16 eyes, the stronghold, the dragon and an elytra |
+| Guide | 13 pages about the keys and the systems of the pack |
+| Getting Started | Wood, iron, armor, a bed, a backpack, meals, seasons, storage, a waystone, diamonds and enchanting |
+| Explore | Mountains, villages and towns, outposts, mage towers, ruins, YUNG's dungeons and mineshafts, temples, artifacts, ocean monuments, trial chambers, an ancient city |
+| Arms and Classes | Runes, spell binding, class traders, and a line for each class from the first weapon to netherite gear; dodge roll, Simply Swords, jewelry and the Mythic Metals tiers |
+| The Nether | Fortresses, keeps, lava fishing, Incendium castles and reactors, bastions, wither skulls, netherite and the Wither |
+| Other Worlds | The Otherside and its Stalker, the Bumblezone and the Bee Queen, the Aether palace, and the Moon, Mars and Venus |
+| Bosses and the End | The four bosses, illager forts and the new illagers, Friends and Foes bosses, the Warden, the 16 eyes, the dragon, End cities and an elytra |
 
 `pack/quests.py` holds the questline. The build writes it to
 `config/heracles` in the pack. The server reads the quests from its own
 `config/heracles` folder, so install the same release on the server.
+`tools/check-quest-ids.py` checks that each item, mob, structure and
+dimension in the questline exists in the pack.
 
 ## Mods
 
@@ -207,21 +212,25 @@ the first start. Change them in Options, Controls.
 
 | Key | Action |
 |---|---|
+| U | Quest book |
+| C | Zoom |
 | B | Travelers Backpack |
 | K | Tom's Storage terminal |
 | J | New Xaero waypoint |
+| ; | Xaero waypoint list |
 | O | Deeper and Darker elytra boost |
 | M | Xaero world map |
 | I | Mute voice chat |
-| V | Push to talk |
+| V | Voice chat menu (set push to talk there) |
 | R | Combat roll |
 | 0 | Ad Astra radio |
 | , | Deeper and Darker transmit |
 | . | Ad Astra suit flight |
 | \ | Enlarge the minimap |
 
-Space also lifts the Beehemoth, but only when you ride one. G and H also
-work in Simply Swords tooltips, but only when a tooltip is open.
+Space also lifts the Beehemoth, but only when you ride one. G also
+changes the tab of a Simply Tooltips tooltip, but only when a tooltip is
+open.
 
 ## Server
 
@@ -259,6 +268,11 @@ python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.t
 
 `tools/draw-art.py` draws the icon and the banner. It uses only the Python
 standard library.
+
+The pack has Simple Modpack Update Checker. The title screen tells a
+player to update when `version.toml` in this repository is not the
+release of the installed pack. Change `RELEASE` in `pack/build-pack.py`
+and `version.toml` in the same commit. The build stops if they differ.
 
 ## Credits
 
