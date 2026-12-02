@@ -37,9 +37,9 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.2.2 is out.** No Chat Restrictions turns chat on for accounts
-> that the game restricts, for example in the UK. Release 1.2.1 fixed zoom,
-> and release 1.2 gave all players one inventory in each loot chest. It is the pack of the TismCraft server. The server
+> **Release 1.3 is out.** The quest book has a Guide chapter, a quest line
+> for each class, and 154 quests in all. The title screen now tells you
+> when a new release is out. It is the pack of the TismCraft server. The server
 > world has terrain ready to 3,000 blocks around spawn in the Overworld and
 > 1,500 blocks in the Nether.
 
