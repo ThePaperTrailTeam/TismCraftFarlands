@@ -37,8 +37,8 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 ---
 
 > [!NOTE]
-> **Release 1.3.2 is out.** It removes the title screen of release 1.3.1
-> and brings back the normal title screen.
+> **Release 1.3.3 is out.** It updates 25 mods, shaders and resource packs,
+> for example Distant Horizons 3.5.0.
 > Release 1.3 added a Guide chapter, a quest line for each class, and 154
 > quests in all. It also added an update notice on the title screen, and a
 > server check that tells a player with an old pack to update. It is the pack of the TismCraft server. The server
