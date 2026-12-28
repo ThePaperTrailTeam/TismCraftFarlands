@@ -151,7 +151,7 @@ def newest_version(project, slug, project_type="mod"):
         query["loaders"] = '["fabric"]'
     versions = api(f"project/{project}/version", **query)
     if not versions:
-        sys.exit(f"{project} has no Fabric version for {GAME_VERSION}")
+        sys.exit(f"{slug} ({project}) has no Fabric version for {GAME_VERSION}")
     if slug in PINNED:
         for version in versions:
             if version["version_number"] == PINNED[slug]:
