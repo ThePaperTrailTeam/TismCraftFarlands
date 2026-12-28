@@ -39,7 +39,7 @@ SOURCE = ("https://cdn.modrinth.com/data/1KVo5zza/versions/N276l2ON/"
 MODS = [
     # 1. World generation and structures
     "tectonic", "terralith",
-    "incendium", "amplified-nether", "nether-depths-upgrade",  # Nether
+    "incendium-legacy", "amplified-nether", "nether-depths-upgrade",  # Nether
     "nullscape",  # End
     "distanthorizons",  # far view (LODs)
     "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
