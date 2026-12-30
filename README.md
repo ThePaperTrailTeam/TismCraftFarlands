@@ -268,6 +268,28 @@ python3 pack/build-pack.py server
 python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.tismcraft.<release>.mrpack <server folder>
 ```
 
+To update a server, stop it, make a backup, and run the same command with
+the new release. The script first downloads all new mods. Then it replaces
+the files of the pack and removes the files that the new release does not
+have:
+
+- It writes the list of the installed files to `.tismcraft-installed.json`
+  in the server folder. Keep this file.
+- It removes only files that are in this list. Your own mods and configs
+  stay.
+- If you edited a file that the new release does not have, the script keeps
+  the file and prints its name.
+- If you edited a config that the new release has, the script writes the
+  config of the release over it.
+- If there is no list, the script removes nothing. After the first install
+  with a list, look for old mods and old quests, and remove them by hand.
+
+The tests of this script use no network:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 `tools/draw-art.py` draws the icon and the banner. It uses only the Python
 standard library.
 
