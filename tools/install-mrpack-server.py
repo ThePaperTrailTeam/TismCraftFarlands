@@ -3,7 +3,7 @@
 Usage: python3 install-mrpack-server.py <server.json> <pack.mrpack> <folder>
 
 server.json comes from a pack script (for example
-client/betterjourneys/build-pack.py server). This script downloads each
+pack/build-pack.py server). This script downloads each
 mod, checks its SHA-512, and copies the override paths from the .mrpack.
 It does not install the mod loader.
 """
