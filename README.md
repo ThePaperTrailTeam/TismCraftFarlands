@@ -268,6 +268,19 @@ python3 pack/build-pack.py server
 python3 tools/install-mrpack-server.py dist/farlands.server.json dist/farlands.tismcraft.<release>.mrpack <server folder>
 ```
 
+Stop the server and back it up before updating. Keep
+`.tismcraft-installed.json` in the server folder. On the first run without
+this file, the installer cannot identify old mods or quests. Check the
+folder for leftovers from earlier releases.
+
+On later runs, the installer checks the downloads before replacing files.
+It removes files dropped from the pack only if they still match the last
+install. It keeps your extra files and reports any retired files you
+changed. A config still shipped by the pack is replaced on each install.
+
+Run the installer tests with `python3 -m unittest discover -s tests`.
+They use local files and do not start Minecraft.
+
 `tools/draw-art.py` draws the icon and the banner. It uses only the Python
 standard library.
 
