@@ -13,6 +13,7 @@ import json
 import pathlib
 import sys
 import tempfile
+import unicodedata
 import urllib.request
 import zipfile
 
@@ -32,6 +33,20 @@ def checked_path(folder, name):
 
 def digest(path):
     return hashlib.sha512(path.read_bytes()).hexdigest()
+
+
+def same_entry(left, right):
+    """Distinguish two names for one directory entry from separate hard links."""
+    if not left.parent.samefile(right.parent):
+        return False
+    if left.name == right.name:
+        return True
+    if (unicodedata.normalize("NFD", left.name).casefold()
+            != unicodedata.normalize("NFD", right.name).casefold()):
+        return False
+    # On a case-sensitive disk both spellings can exist as distinct links.
+    names = {p.name for p in left.parent.iterdir()}
+    return left.name not in names or right.name not in names
 
 
 def download(entry, target, staged):
@@ -81,7 +96,7 @@ def install(spec, pack, folder, staging):
         current[path] = hashlib.sha512(data).hexdigest()
         copied += 1
 
-    installed = set()
+    installed = {}
     for path in current:
         target = folder / path
         if (staging / path).is_file():
@@ -90,13 +105,14 @@ def install(spec, pack, folder, staging):
                 (staging / path).chmod(target.stat().st_mode & 0o777)
             (staging / path).replace(target)
         info = target.stat()
-        installed.add((info.st_dev, info.st_ino))
+        installed.setdefault((info.st_dev, info.st_ino), []).append(target)
     for path in sorted(previous.keys() - current.keys()):
         target = folder / checked_path(folder, path.as_posix())
         if target.is_file():
             # A case-only rename can still point to the current file on macOS.
             info = target.stat()
-            if (info.st_dev, info.st_ino) in installed:
+            links = installed.get((info.st_dev, info.st_ino), ())
+            if links and (info.st_nlink == 1 or any(same_entry(target, p) for p in links)):
                 continue
             if digest(target) == previous[path]:
                 target.unlink()

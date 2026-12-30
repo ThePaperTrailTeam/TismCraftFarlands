@@ -96,6 +96,19 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(current.read_bytes(), b"same")
         self.assertEqual(len(list(current.parent.iterdir())), 1)
 
+    def test_retired_hard_link_is_removed_without_deleting_current_mod(self):
+        self.install({"old.jar": b"same", "current.jar": b"same"}, {})
+        current = self.server / "mods/current.jar"
+        retired = self.server / "mods/old.jar"
+        retired.unlink()
+        try:
+            os.link(current, retired)
+        except OSError as exc:
+            self.skipTest(f"hard links unavailable: {exc}")
+        self.install({"current.jar": b"same"}, {})
+        self.assertEqual(current.read_bytes(), b"same")
+        self.assertFalse(retired.exists())
+
     def test_refuse_paths_outside_server(self):
         outside = self.root / "outside.txt"
         outside.write_bytes(b"unchanged")
