@@ -81,13 +81,23 @@ def install(spec, pack, folder, staging):
         current[path] = hashlib.sha512(data).hexdigest()
         copied += 1
 
+    installed = set()
     for path in current:
+        target = folder / path
         if (staging / path).is_file():
-            (folder / path).parent.mkdir(parents=True, exist_ok=True)
-            (staging / path).replace(folder / path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if target.is_file():
+                (staging / path).chmod(target.stat().st_mode & 0o777)
+            (staging / path).replace(target)
+        info = target.stat()
+        installed.add((info.st_dev, info.st_ino))
     for path in sorted(previous.keys() - current.keys()):
         target = folder / checked_path(folder, path.as_posix())
         if target.is_file():
+            # A case-only rename can still point to the current file on macOS.
+            info = target.stat()
+            if (info.st_dev, info.st_ino) in installed:
+                continue
             if digest(target) == previous[path]:
                 target.unlink()
             else:

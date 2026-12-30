@@ -1,6 +1,7 @@
 """Offline upgrade tests for tools/install-mrpack-server.py."""
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -78,6 +79,22 @@ class InstallTest(unittest.TestCase):
         edited.write_bytes(b"custom")
         self.install({}, {})
         self.assertEqual(edited.read_bytes(), b"custom")
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX permission bits")
+    def test_replacing_config_preserves_permissions(self):
+        self.install({}, {"shared.json": b"old"})
+        config = self.server / "config/shared.json"
+        config.chmod(0o664)
+        self.install({}, {"shared.json": b"new"})
+        self.assertEqual(config.read_bytes(), b"new")
+        self.assertEqual(config.stat().st_mode & 0o777, 0o664)
+
+    def test_case_only_rename_keeps_current_mod(self):
+        self.install({"Foo.jar": b"same"}, {})
+        self.install({"foo.jar": b"same"}, {})
+        current = self.server / "mods/foo.jar"
+        self.assertEqual(current.read_bytes(), b"same")
+        self.assertEqual(len(list(current.parent.iterdir())), 1)
 
     def test_refuse_paths_outside_server(self):
         outside = self.root / "outside.txt"
