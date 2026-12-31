@@ -15,6 +15,7 @@ classes give each trip a goal. Fabulously Optimized keeps it fast.
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | mods | quests | new dimensions | classes | structure mods | bosses | shaders |
 
+[![Downloads](https://img.shields.io/github/downloads/ThePaperTrailTeam/TismCraftFarlands/total?style=for-the-badge&label=downloads&labelColor=16181c&color=5b8c32&logo=github&logoColor=ffffff)](https://github.com/ThePaperTrailTeam/TismCraftFarlands/releases)
 ![Minecraft](https://img.shields.io/badge/minecraft-1.21.1-5b8c32?style=for-the-badge)
 ![Fabric](https://img.shields.io/badge/fabric-0.20.1-dbd0b4?style=for-the-badge)
 ![Java](https://img.shields.io/badge/java-21-e76f00?style=for-the-badge&logo=openjdk&logoColor=ffffff)
